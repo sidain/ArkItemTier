@@ -188,4 +188,48 @@ function ArkItemTier.Config.BuildSettingsPanel()
 
     RefreshFontSizeSlider()
     panel:HookScript("OnShow", RefreshFontSizeSlider)
+
+    -- ── track legend ────────────────────────────────────────────────────
+    local function ColorHex(color)
+        if not color then return "ffffff" end
+        return string.format("%02x%02x%02x", color[1] * 255, color[2] * 255, color[3] * 255)
+    end
+
+    local legendLabel = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    legendLabel:SetText("Badge Legend")
+    legendLabel:SetPoint("TOPLEFT", fontSizeSlider, "BOTTOMLEFT", -15, -20)
+
+    local primaryOrder = { "Explorer", "Adventurer", "Veteran", "Champion", "Hero", "Myth" }
+    local legendParts = {}
+    for _, trackName in ipairs(primaryOrder) do
+        local info = ArkItemTier.Constants.TrackInfo[trackName]
+        if info then
+            legendParts[#legendParts + 1] = string.format(
+                "|cff%s%s|r - %s", ColorHex(info.color), info.short, trackName)
+        end
+    end
+
+    local legendText = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    legendText:SetPoint("TOPLEFT", legendLabel, "BOTTOMLEFT", 0, -6)
+    legendText:SetPoint("RIGHT", panel, "RIGHT", -20, 0)
+    legendText:SetJustifyH("LEFT")
+    legendText:SetSpacing(4)
+    legendText:SetText(table.concat(legendParts, "    "))
+
+    local pvpLabel = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    pvpLabel:SetPoint("TOPLEFT", legendText, "BOTTOMLEFT", 0, -8)
+    pvpLabel:SetPoint("RIGHT", panel, "RIGHT", -20, 0)
+    pvpLabel:SetJustifyH("LEFT")
+    pvpLabel:SetSpacing(4)
+
+    local pvpOrder = { "Aspirant", "Combatant", "Challenger", "Rival", "Duelist", "Gladiator" }
+    local pvpParts = {}
+    for _, trackName in ipairs(pvpOrder) do
+        local info = ArkItemTier.Constants.TrackInfo[trackName]
+        if info then
+            pvpParts[#pvpParts + 1] = string.format(
+                "|cff%s%s|r - %s", ColorHex(info.color), info.short, trackName)
+        end
+    end
+    pvpLabel:SetText("PvP: " .. table.concat(pvpParts, "    "))
 end

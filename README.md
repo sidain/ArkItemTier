@@ -7,7 +7,7 @@ Adds upgrade-track letter badges (Explorer/Adventurer/Veteran/Champion/Hero/Myth
 - Three detection methods in priority order: `C_ItemUpgrade` API → tooltip scan → bonus-ID lookup table
 - Display modes: short (`V`), abbreviated (`Vet`), full (`Veteran`)
 - Configurable badge corner and size
-- Settings panel under **Options → AddOns → ArkItemTier**
+- Settings panel under **Options → AddOns → ArkItemTier**, including a legend for what each letter means
 - Per-item-link caching, cleared on bag updates
 
 ## Requirements
@@ -18,8 +18,8 @@ Adds upgrade-track letter badges (Explorer/Adventurer/Veteran/Champion/Hero/Myth
 2. Enable **ArkItemTier** in the AddOns list
 
 ## Slash Commands
-
-/arkitemtier Open the options panel
+```
+/arkitemtier                 Open the options panel
 /arkitemtier enable|disable
 /arkitemtier mode short|abbrev|full
 /arkitemtier colors on|off
@@ -27,7 +27,17 @@ Adds upgrade-track letter badges (Explorer/Adventurer/Veteran/Champion/Hero/Myth
 /arkitemtier debug on|off
 /arkitemtier refresh
 /arkitemtier status
+```
 
+## Badge Legend
+
+| Letter | Track | Letter | Track |
+| ------ | ----------- | ------ | --------- |
+| E | Explorer    | C | Champion |
+| A | Adventurer  | H | Hero |
+| V | Veteran     | M | Myth |
+
+PvP gear uses rank initials instead: As (Aspirant), Co (Combatant), Ch (Challenger), Ri (Rival), Du (Duelist), Gl (Gladiator).
 
 ## Known Limitations
 - Character-panel equipped slots aren't badged (ArkInventory doesn't touch those frames — separate hook needed if wanted)
