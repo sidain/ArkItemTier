@@ -1,0 +1,16 @@
+## Interface: 120100
+## Title: ArkItemTier
+## Notes: Displays upgrade-track (Myth/Hero/Champion/Veteran/etc) letter badges on ArkInventory item icons.
+## Author: Robert
+## Version: 1.0.0
+## SavedVariables: ArkItemTierDB
+## OptionalDeps: ArkInventory
+## IconTexture: Interface\Icons\inv_misc_note_01
+## Category: Inventory
+
+Util\Constants.lua
+Core\Cache.lua
+Core\Scanner.lua
+Core\ArkInventory.lua
+UI\Config.lua
+ArkItemTier.lua
