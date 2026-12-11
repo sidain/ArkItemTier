@@ -2,7 +2,8 @@
 ## Title: ArkItemTier
 ## Notes: Displays upgrade-track (Myth/Hero/Champion/Veteran/etc) letter badges on ArkInventory item icons.
 ## Author: Robert
-## Version: 1.0.0
+# Version: 1.0.0
+## Version: @project-version@
 ## SavedVariables: ArkItemTierDB
 ## OptionalDeps: ArkInventory
 ## IconTexture: Interface\Icons\inv_misc_note_01
