@@ -1,7 +1,4 @@
 package-as: ArkItemTier
 
-move-folders:
-  ArkItemTier/ArkItemTier: ArkItemTier
-
 ignore:
   - README.md
