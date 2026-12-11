@@ -46,6 +46,12 @@ local function EnsureBadge(frame)
 
     local text = frame:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
     text:SetJustifyH("RIGHT")
+
+    -- Subtle white glow so the badge stays readable regardless of icon
+    -- brightness or badge color.
+    text:SetShadowColor(1, 1, 1, 0.85)
+    text:SetShadowOffset(1, -1)
+
     frame.ArkItemTierText = text
 end
 
@@ -150,13 +156,13 @@ local function UpdateFrame(frame)
         return
     end
 
-    local track = ArkItemTier.Scanner.Resolve(details)
+    local track, maxed = ArkItemTier.Scanner.Resolve(details)
     if not track then
         HideBadge(frame)
         return
     end
 
-    local display = ArkItemTier.Scanner.GetDisplayData(track)
+    local display = ArkItemTier.Scanner.GetDisplayData(track, maxed)
     if not display then
         HideBadge(frame)
         return
@@ -167,14 +173,43 @@ local function UpdateFrame(frame)
     frame.ArkItemTierText:Show()
 end
 
+-- Processes a batch of frames per tick instead of looping through everything
+-- synchronously in one call, so a big first pass (login, reload, or a fresh
+-- ArkInventory hook install) doesn't stall the client in one long hitch.
+local BATCH_SIZE = 15
+
+local function QueueBatchedUpdate(frames)
+    local index = 0
+
+    local function ProcessBatch()
+        local processed = 0
+        while index < #frames and processed < BATCH_SIZE do
+            index = index + 1
+            processed = processed + 1
+            UpdateFrame(frames[index])
+        end
+        if index < #frames then
+            C_Timer.After(0, ProcessBatch)
+        end
+    end
+
+    ProcessBatch()
+end
+
 function ArkItemTier.ArkInv.RefreshAll()
     local ArkInventory = _G.ArkInventory
     if not ArkInventory or not ArkInventory.API then return end
     if not ArkInventory.API.ItemFrameLoadedIterate then return end
 
+    -- Draining the iterator into a plain array is cheap (no tooltip/API
+    -- calls happen here); the expensive per-item work is deferred below so
+    -- it can be spread across several frames instead of one long stall.
+    local frames = {}
     for _, frame in ArkInventory.API.ItemFrameLoadedIterate() do
-        UpdateFrame(frame)
+        frames[#frames + 1] = frame
     end
+
+    QueueBatchedUpdate(frames)
 end
 
 -- ---------------------------------------------------------------------------
@@ -226,16 +261,3 @@ end
 function ArkItemTier.ArkInv.Setup()
     CheckAndLoadArkInventory()
 end
-
--- Cache invalidation: item links can carry stale upgrade info across bag
--- changes (upgrades applied, items moved), so wipe on the usual bag events.
-local eventFrame = CreateFrame("Frame")
-eventFrame:RegisterEvent("BAG_UPDATE")
-eventFrame:RegisterEvent("BAG_UPDATE_DELAYED")
-eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
-eventFrame:SetScript("OnEvent", function(_, event)
-    ArkItemTier.Cache.Clear()
-    if event ~= "PLAYER_ENTERING_WORLD" then
-        ArkItemTier.ArkInv.RefreshAll()
-    end
-end)

@@ -35,7 +35,7 @@ local function Print(msg)
     print("|cff00ff00[ArkItemTier]|r " .. msg)
 end
 
-local VALID_MODES = { short = true, abbrev = true, full = true }
+local VALID_MODES = { short = true, abbrev = true, full = true, number = true }
 local VALID_ANCHORS = {
     TOPLEFT = true, TOPRIGHT = true, BOTTOMLEFT = true, BOTTOMRIGHT = true,
 }
@@ -52,9 +52,10 @@ end
 local function PrintHelp()
     Print("/arkitemtier                (opens the options panel)")
     Print("/arkitemtier enable|disable")
-    Print("/arkitemtier mode short|abbrev|full")
+    Print("/arkitemtier mode short|abbrev|full|number")
     Print("/arkitemtier colors on|off")
     Print("/arkitemtier anchor TOPLEFT|TOPRIGHT|BOTTOMLEFT|BOTTOMRIGHT")
+    Print("/arkitemtier offset <x> <y>")
     Print("/arkitemtier debug on|off")
     Print("/arkitemtier refresh")
     Print("/arkitemtier status")
@@ -91,7 +92,7 @@ SlashCmdList["ARKITEMTIER"] = function(msg)
             ArkItemTier.ArkInv.RefreshAll()
             Print("display mode set to " .. arg)
         else
-            Print("usage: /arkitemtier mode short|abbrev|full")
+            Print("usage: /arkitemtier mode short|abbrev|full|number")
         end
     elseif cmd == "colors" then
         if arg == "on" then
@@ -113,6 +114,17 @@ SlashCmdList["ARKITEMTIER"] = function(msg)
             Print("anchor set to " .. upper)
         else
             Print("usage: /arkitemtier anchor TOPLEFT|TOPRIGHT|BOTTOMLEFT|BOTTOMRIGHT")
+        end
+    elseif cmd == "offset" then
+        local x, y = arg:match("^(%-?%d+)%s+(%-?%d+)$")
+        x, y = tonumber(x), tonumber(y)
+        if x and y then
+            db.offsetX = x
+            db.offsetY = y
+            ArkItemTier.ArkInv.RefreshAll()
+            Print(("offset set to %d, %d"):format(x, y))
+        else
+            Print("usage: /arkitemtier offset <x> <y>")
         end
     elseif cmd == "debug" then
         if arg == "on" then

@@ -4,11 +4,14 @@ Adds upgrade-track letter badges (Explorer/Adventurer/Veteran/Champion/Hero/Myth
 
 ## Features
 - Colored letter badge in the corner of each item icon (bags, bank, guild vault, offline alts)
-- Three detection methods in priority order: `C_ItemUpgrade` API → tooltip scan → bonus-ID lookup table
-- Display modes: short (`V`), abbreviated (`Vet`), full (`Veteran`)
-- Configurable badge corner and size
+- Three detection methods in priority order: `C_ItemUpgrade` API → tooltip scan → bonus-ID lookup table (only for current-expansion items, to avoid false positives on old/transmog gear)
+- Display modes: short (`V`), abbreviated (`Vet`), full (`Veteran`), number (`3`)
+- Subtle white glow behind every badge for legibility over any icon
+- Badge shown lower case while the item can still be upgraded, upper case once it's at its track's max level (togglable)
+- Configurable badge corner, font size, and pixel offset — via sliders or type-in boxes
+- When color-coding is off, a color picker lets you set a single custom badge color (defaults to white)
 - Settings panel under **Options → AddOns → ArkItemTier**, including a legend for what each letter means
-- Per-item-link caching, cleared on bag updates
+- Per-item-link caching (5-minute TTL); update work is batched across ticks instead of one big synchronous pass, and only runs when ArkInventory actually reports a frame changed — no polling of bag events
 
 ## Requirements
 - [ArkInventory](https://www.curseforge.com/wow/addons/ark-inventory)
@@ -24,6 +27,7 @@ Adds upgrade-track letter badges (Explorer/Adventurer/Veteran/Champion/Hero/Myth
 /arkitemtier mode short|abbrev|full
 /arkitemtier colors on|off
 /arkitemtier anchor TOPLEFT|TOPRIGHT|BOTTOMLEFT|BOTTOMRIGHT
+/arkitemtier offset <x> <y>
 /arkitemtier debug on|off
 /arkitemtier refresh
 /arkitemtier status

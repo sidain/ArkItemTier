@@ -46,20 +46,20 @@ ArkItemTier.Constants.BonusIDToTrack = {
 -- Per-track display metadata
 -- ---------------------------------------------------------------------------
 ArkItemTier.Constants.TrackInfo = {
-    Explorer   = { short = "E",  abbrev = "Expl", color = {0.60, 0.60, 0.60} },
-    Adventurer = { short = "A",  abbrev = "Adv",  color = {0.12, 0.78, 0.12} },
-    Veteran    = { short = "V",  abbrev = "Vet",  color = {0.00, 0.44, 0.87} },
-    Champion   = { short = "C",  abbrev = "Chmp", color = {0.64, 0.21, 0.93} },
-    Hero       = { short = "H",  abbrev = "Hero", color = {0.88, 0.38, 0.00} },
-    Myth       = { short = "M",  abbrev = "Myth", color = {0.88, 0.78, 0.35} },
+    Explorer   = { short = "E",  abbrev = "Expl", number = "1", color = {0.60, 0.60, 0.60} },
+    Adventurer = { short = "A",  abbrev = "Adv",  number = "2", color = {0.12, 0.78, 0.12} },
+    Veteran    = { short = "V",  abbrev = "Vet",  number = "3", color = {0.00, 0.44, 0.87} },
+    Champion   = { short = "C",  abbrev = "Chmp", number = "4", color = {0.64, 0.21, 0.93} },
+    Hero       = { short = "H",  abbrev = "Hero", number = "5", color = {0.88, 0.38, 0.00} },
+    Myth       = { short = "M",  abbrev = "Myth", number = "6", color = {0.88, 0.78, 0.35} },
     -- PvP tracks
-    PvP        = { short = "P",  abbrev = "PvP",  color = {0.88, 0.10, 0.10} },
-    Aspirant   = { short = "As", abbrev = "Asp",  color = {0.80, 0.10, 0.10} },
-    Combatant  = { short = "Co", abbrev = "Comb", color = {0.85, 0.10, 0.10} },
-    Challenger = { short = "Ch", abbrev = "Chal", color = {0.90, 0.10, 0.10} },
-    Rival      = { short = "Ri", abbrev = "Rivl", color = {0.95, 0.10, 0.10} },
-    Duelist    = { short = "Du", abbrev = "Duel", color = {1.00, 0.20, 0.20} },
-    Gladiator  = { short = "Gl", abbrev = "Glad", color = {1.00, 0.40, 0.40} },
+    PvP        = { short = "P",  abbrev = "PvP",  number = "0", color = {0.88, 0.10, 0.10} },
+    Aspirant   = { short = "As", abbrev = "Asp",  number = "1", color = {0.80, 0.10, 0.10} },
+    Combatant  = { short = "Co", abbrev = "Comb", number = "2", color = {0.85, 0.10, 0.10} },
+    Challenger = { short = "Ch", abbrev = "Chal", number = "3", color = {0.90, 0.10, 0.10} },
+    Rival      = { short = "Ri", abbrev = "Rivl", number = "4", color = {0.95, 0.10, 0.10} },
+    Duelist    = { short = "Du", abbrev = "Duel", number = "5", color = {1.00, 0.20, 0.20} },
+    Gladiator  = { short = "Gl", abbrev = "Glad", number = "6", color = {1.00, 0.40, 0.40} },
 }
 
 -- Ordered list for fallback substring search (longest/most-specific first)
@@ -81,10 +81,12 @@ ArkItemTier.Constants.DefaultConfig = {
     enabled      = true,
     displayMode  = "short",      -- "short" | "abbrev" | "full"
     useColors    = true,
+    customColor  = {1, 1, 1},    -- used for all badges when useColors is off
     fontSize     = 1.0,          -- scale multiplier for the badge font
     anchor       = "TOPRIGHT",   -- badge corner (avoids ArkInventory's own
                                   -- stack-count text, which sits BOTTOMRIGHT)
     offsetX      = -2,
     offsetY      = -2,
+    accentMaxed  = true,         -- lower-case = still upgradeable, upper-case = at max upgrade level
     debug        = false,
 }

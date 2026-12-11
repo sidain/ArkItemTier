@@ -1,0 +1,5 @@
+move-folders:
+  addon_ArkItemTier/ArkItemTier: ArkItemTier
+
+ignore:
+  - README.md

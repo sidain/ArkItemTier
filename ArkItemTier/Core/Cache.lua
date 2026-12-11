@@ -3,7 +3,7 @@
 ArkItemTier = ArkItemTier or {}
 ArkItemTier.Cache = {}
 
--- itemLink -> { track = "Champion", timestamp = GetTime() }
+-- itemLink -> { track = "Champion", maxed = true, timestamp = GetTime() }
 local cache = {}
 
 -- Entries older than this many seconds are considered stale.
@@ -16,13 +16,14 @@ function ArkItemTier.Cache.Get(itemLink)
         cache[itemLink] = nil
         return nil
     end
-    return entry.track
+    return entry.track, entry.maxed
 end
 
--- Pass nil/false to cache a "no track" result so we don't keep re-scanning
--- items (trinkets, consumables, etc.) that will never have a track.
-function ArkItemTier.Cache.Set(itemLink, track)
-    cache[itemLink] = { track = track or false, timestamp = GetTime() }
+-- Pass nil/false for track to cache a "no track" result so we don't keep
+-- re-scanning items (trinkets, consumables, etc.) that will never have one.
+-- `maxed` is optional: true/false if known, nil if undeterminable.
+function ArkItemTier.Cache.Set(itemLink, track, maxed)
+    cache[itemLink] = { track = track or false, maxed = maxed, timestamp = GetTime() }
 end
 
 function ArkItemTier.Cache.Invalidate(itemLink)
