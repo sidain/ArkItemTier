@@ -1,5 +1,7 @@
+package-as: ArkItemTier
+
 move-folders:
-  addon_ArkItemTier/ArkItemTier: ArkItemTier
+  ArkItemTier/ArkItemTier: ArkItemTier
 
 ignore:
   - README.md
